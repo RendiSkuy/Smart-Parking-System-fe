@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Base styles resets for mobile responsive */
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+  background-color: #0f172a; /* Slate 900 */
+  color: #f8fafc; /* Slate 50 */
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #0f172a;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scanner Transparency Setup for Capacitor Barcode Scanner */
+body.qr-scanner-active {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+body.qr-scanner-active #root {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-inline: none !important;
+}
+
+body.qr-scanner-active .hide-on-scan {
+  display: none !important;
+}
+
+/* Scanner Laser Line Animation */
+.scanner-laser {
+  animation: scanning-laser 2.5s ease-in-out infinite;
+}
+
+@keyframes scanning-laser {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(220px); /* Matches scan target size */
+  }
+}
